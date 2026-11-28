@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  SOURCE_ZIP: BankMovie-v1.1.0-MPV-CINEMA-SERVER-SLIDER-METADATA-x64-ia32.zip
+  SOURCE_ZIP: BankMovie-v1.1.0-MPV-CINEMA-NEXT-EPISODE-x64-ia32.zip
   EXTRACT_DIR: _bankmovie_source
   DESKTOP_DIR: _bankmovie_source/bankmovie_desktop_v2_pack/desktop
 
@@ -179,6 +179,11 @@ jobs:
           node --check src/ui-language.js
           node --check src/discover/assets/js/bm-discover-language.js
           node tests/uiverse-language.test.js
+          node tests/uiverse-pagination.test.js
+          node --check src/next-episode.js
+          node --check electron/next-episode-session.js
+          node tests/next-episode.test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --check src/native-discover.js
           node --check electron/discover-protocol.js
           node --check src/discover/desktop-adapter.js
