@@ -1,4 +1,4 @@
-name: Build BankMovie v1.1.0 with executable security audit x64 and ia32
+name: Build BankMovie Player Pro Fixed Next v1.1.0 with security audit x64 and ia32
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  SOURCE_ZIP: BankMovie-v1.1.0-MPV-CINEMA-NEXT-EPISODE-x64-ia32.zip
+  SOURCE_ZIP: BankMovie-v1.1.0-MPV-CINEMA-PLAYER-PRO-FIXED-NEXT-x64-ia32.zip
   EXTRACT_DIR: _bankmovie_source
   DESKTOP_DIR: _bankmovie_source/bankmovie_desktop_v2_pack/desktop
 
@@ -63,7 +63,10 @@ jobs:
           if ($main -notmatch 'api6\.php') { throw 'Archive 3 API route missing' }
           if ($preload -notmatch 'advancedSearch') { throw 'Preload bridge missing' }
           if ($preload -notmatch 'weeklySchedule') { throw 'Weekly schedule bridge missing' }
-          if ($pkg.build.nsis.include) { throw 'Standard NSIS must not load any custom dark theme hook' }
+          if ($pkg.build.nsis.include -ne 'build-assets/player-associations.nsh') { throw 'Unexpected installer hook' }
+          $hook = Get-Content $pkg.build.nsis.include -Raw
+          if ($hook -match 'UserChoice|ExecShell|ExecWait|SetRegView') { throw 'Installer hook must not override user defaults or execute additional programs' }
+          if ($hook -notmatch '--bankmovie-player' -or $hook -notmatch 'OpenWithProgids') { throw 'Player association registration missing' }
           if ($main -notmatch 'BMFailover') { throw 'Signed content failover missing' }
           if ($main -notmatch 'desktop_stats\.php' -or $main -notmatch 'bmReportStatsLaunch') { throw 'Authenticated desktop launch telemetry missing' }
           if ($main -notmatch 'weekly_schedule\.php') { throw 'Weekly schedule API integration missing' }
@@ -183,6 +186,8 @@ jobs:
           node --check src/next-episode.js
           node --check electron/next-episode-session.js
           node tests/next-episode.test.js
+          node --check electron/local-player.js
+          node tests/local-player.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --check src/native-discover.js
           node --check electron/discover-protocol.js
@@ -199,6 +204,8 @@ jobs:
           node tests/mpv-windows-runtime.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/mpv-transport-windows-runtime.test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/mpv-pro-windows-runtime.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Obfuscate privileged Electron code
