@@ -1,4 +1,4 @@
-name: Build BankMovie v1.1.0 Cinema Uiverse LuaJIT Fix x64 and ia32
+name: Build BankMovie v1.1.0 Cinema Server Slider Metadata x64 and ia32
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  SOURCE_ZIP: BankMovie-v1.1.0-MPV-CINEMA-UIVERSE-LUAJIT-FIX-x64-ia32.zip
+  SOURCE_ZIP: BankMovie-v1.1.0-MPV-CINEMA-SERVER-SLIDER-METADATA-x64-ia32.zip
   EXTRACT_DIR: _bankmovie_source
   DESKTOP_DIR: _bankmovie_source/bankmovie_desktop_v2_pack/desktop
 
@@ -131,6 +131,8 @@ jobs:
           node --check electron/archive4-client.js
           node --check electron/media-http-fallback.js
           node tests/archive4-http-search.test.js
+          node tests/advanced-search.test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/playback-defaults.test.js
           node tests/media-transport-events.test.js
           node tests/desktop-policy.test.js
