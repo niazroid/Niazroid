@@ -1,4 +1,4 @@
-name: Build BankMovie Player Pro Refined UI v1.1.0 with security audit x64 and ia32
+name: Build BankMovie Player Pro Cinema Studio v1.1.0 with security audit x64 and ia32
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  SOURCE_ZIP: BankMovie-v1.1.0-MPV-CINEMA-PLAYER-PRO-REFINED-UI-x64-ia32.zip
+  SOURCE_ZIP: BankMovie-v1.1.0-MPV-CINEMA-PLAYER-PRO-CINEMA-STUDIO-x64-ia32.zip
   EXTRACT_DIR: _bankmovie_source
   DESKTOP_DIR: _bankmovie_source/bankmovie_desktop_v2_pack/desktop
 
@@ -193,6 +193,13 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --check electron/local-player.js
           node tests/local-player.test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check electron/local-player-window.js
+          node --check electron/local-player-window-preload.js
+          node --check electron/local-player-window-renderer.js
+          node tests/local-studio.test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/episode-studio.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --check src/native-discover.js
           node --check electron/discover-protocol.js
