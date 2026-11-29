@@ -199,6 +199,12 @@ jobs:
           node --check electron/local-player-window-renderer.js
           node tests/local-studio.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check electron/local-music.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/local-music.test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/local-music-windows-runtime.test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/episode-studio.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --check src/native-discover.js
