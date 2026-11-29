@@ -1,4 +1,4 @@
-name: Build BankMovie Player Pro Cinema Studio v1.1.0 with security audit x64 and ia32
+name: Build BankMovie Player Pro Music Studio v1.1.0 with security audit x64 and ia32
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  SOURCE_ZIP: BankMovie-v1.1.0-MPV-CINEMA-PLAYER-PRO-CINEMA-STUDIO-x64-ia32.zip
+  SOURCE_ZIP: BankMovie-v1.1.0-MPV-CINEMA-PLAYER-PRO-MUSIC-STUDIO-x64-ia32.zip
   EXTRACT_DIR: _bankmovie_source
   DESKTOP_DIR: _bankmovie_source/bankmovie_desktop_v2_pack/desktop
 
@@ -38,6 +38,25 @@ jobs:
           if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }
           New-Item -ItemType Directory -Path $dest | Out-Null
           Expand-Archive -LiteralPath $zip -DestinationPath $dest -Force
+          Write-Host "Source ZIP: $zip"
+          Write-Host "Source SHA256: $((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash)"
+          $desktop = Join-Path "${{ github.workspace }}" "${{ env.DESKTOP_DIR }}"
+          $required = @(
+            'package.json',
+            'electron/local-music.js',
+            'electron/local-music-window.css',
+            'electron/local-player-window.js',
+            'tests/local-music.test.js',
+            'tests/local-music-windows-runtime.test.js',
+            'tests/music-smoke.mp3',
+            'tests/episode-studio.test.js'
+          )
+          foreach ($file in $required) {
+            if (-not (Test-Path -LiteralPath (Join-Path $desktop $file) -PathType Leaf)) {
+              throw "Music Studio source is incomplete: missing $file in $zip. Commit the matching Music Studio source ZIP in the repository root."
+            }
+          }
+          Write-Host 'PASS: Music Studio source files verified'
 
       - name: Validate source security model
         shell: pwsh
@@ -120,6 +139,8 @@ jobs:
         shell: pwsh
         working-directory: ${{ env.DESKTOP_DIR }}
         run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
           node --check src/app.js
           node --check src/desktop-policy.js
           node --check src/desktop-policy-ui.js
