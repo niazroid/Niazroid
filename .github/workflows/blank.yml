@@ -1,4 +1,4 @@
-name: Build BankMovie Player Pro Neo Local Fix v1.1.0 with security audit x64 and ia32
+name: Build BankMovie Player Pro Neo Music Library v1.1.0 with security audit x64 and ia32
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-NEO-LOCAL-FIX-x64-ia32.zip
+  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-NEO-MUSIC-LIBRARY-x64-ia32.zip
   EXTRACT_DIR: _bankmovie_source
   DESKTOP_DIR: _bankmovie_source/bankmovie_desktop_v2_pack/desktop
 
@@ -44,6 +44,9 @@ jobs:
           $required = @(
             'package.json',
             'electron/local-music.js',
+            'electron/local-library.js',
+            'electron/local-artwork.js',
+            'tests/local-library.test.js',
             'electron/local-music-window.css',
             'electron/local-player-window.js',
             'tests/local-studio-drop.test.js',
@@ -224,6 +227,12 @@ jobs:
           node tests/local-studio-drop.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --check electron/local-music.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check electron/local-library.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check electron/local-artwork.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/local-library.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/local-music.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
