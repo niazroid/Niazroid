@@ -1,4 +1,4 @@
-name: Build BankMovie Player Pro Music Studio v1.1.0 with security audit x64 and ia32
+name: Build BankMovie Player Pro UI Lab v1.1.0 with security audit x64 and ia32
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  SOURCE_ZIP: BankMovie-v1.1.0-MPV-CINEMA-PLAYER-PRO-MUSIC-STUDIO-x64-ia32.zip
+  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-UI-LAB-x64-ia32.zip
   EXTRACT_DIR: _bankmovie_source
   DESKTOP_DIR: _bankmovie_source/bankmovie_desktop_v2_pack/desktop
 
@@ -53,10 +53,10 @@ jobs:
           )
           foreach ($file in $required) {
             if (-not (Test-Path -LiteralPath (Join-Path $desktop $file) -PathType Leaf)) {
-              throw "Music Studio source is incomplete: missing $file in $zip. Commit the matching Music Studio source ZIP in the repository root."
+              throw "Player UI Lab source is incomplete: missing $file in $zip. Commit the matching Player UI Lab source ZIP in the repository root."
             }
           }
-          Write-Host 'PASS: Music Studio source files verified'
+          Write-Host 'PASS: Player UI Lab source files verified'
 
       - name: Validate source security model
         shell: pwsh
