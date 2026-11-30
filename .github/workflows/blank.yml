@@ -1,4 +1,4 @@
-name: Build BankMovie Player Pro Neo Music Library v1.1.0 with security audit x64 and ia32
+name: Build BankMovie Player Pro Neo Media Studio v1.1.0 with security audit x64 and ia32
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-NEO-MUSIC-LIBRARY-x64-ia32.zip
+  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-NEO-MEDIA-STUDIO-x64-ia32.zip
   EXTRACT_DIR: _bankmovie_source
   DESKTOP_DIR: _bankmovie_source/bankmovie_desktop_v2_pack/desktop
 
@@ -51,6 +51,7 @@ jobs:
             'electron/local-player-window.js',
             'tests/local-studio-drop.test.js',
             'tests/local-music.test.js',
+            'tests/local-music-modes.test.js',
             'tests/local-music-windows-runtime.test.js',
             'tests/music-smoke.mp3',
             'tests/episode-studio.test.js'
@@ -235,6 +236,8 @@ jobs:
           node tests/local-library.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/local-music.test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/local-music-modes.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/local-music-windows-runtime.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
