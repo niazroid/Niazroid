@@ -1,4 +1,4 @@
-name: Build BankMovie Player Pro Neo Music Focus v1.1.0 with security audit x64 and ia32
+name: Build BankMovie Player Pro Neo Spectrum v1.1.0 with security audit x64 and ia32
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-NEO-MUSIC-FOCUS-x64-ia32.zip
+  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-NEO-SPECTRUM-x64-ia32.zip
   EXTRACT_DIR: _bankmovie_source
   DESKTOP_DIR: _bankmovie_source/bankmovie_desktop_v2_pack/desktop
 
@@ -45,7 +45,12 @@ jobs:
             'package.json',
             'electron/local-music.js',
             'electron/local-equalizer.js',
+            'electron/local-eq-ui.js',
+            'tests/local-eq-live.test.js',
+            'tests/social-tooltip.test.js',
             'tests/local-equalizer-view.test.js',
+            'tests/local-motion.test.js',
+            'src/cinematic-entry.js',
             'electron/local-library.js',
             'electron/local-artwork.js',
             'tests/local-library.test.js',
@@ -60,10 +65,10 @@ jobs:
           )
           foreach ($file in $required) {
             if (-not (Test-Path -LiteralPath (Join-Path $desktop $file) -PathType Leaf)) {
-              throw "Player Neo Music Focus source is incomplete: missing $file in $zip. Commit the matching Player Neo Music Focus source ZIP in the repository root."
+              throw "Player Neo Spectrum source is incomplete: missing $file in $zip. Commit the matching Player Neo Spectrum source ZIP in the repository root."
             }
           }
-          Write-Host 'PASS: Player Neo Music Focus source files verified'
+          Write-Host 'PASS: Player Neo Spectrum source files verified'
 
       - name: Validate source security model
         shell: pwsh
@@ -241,9 +246,19 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/local-music-modes.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check electron/local-eq-ui.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/local-eq-live.test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/social-tooltip.test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --check electron/local-equalizer.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/local-equalizer-view.test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node --check tests/local-motion.test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/local-motion.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/local-music-windows-runtime.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
