@@ -1,4 +1,4 @@
-name: Build BankMovie Player Pro Neo Spectrum v1.1.0 with security audit x64 and ia32
+name: Build BankMovie Player Pro Neo Spectrum Cover Fix v1.1.0 with security audit x64 and ia32
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-NEO-SPECTRUM-x64-ia32.zip
+  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-NEO-SPECTRUM-COVER-FIX-x64-ia32.zip
   EXTRACT_DIR: _bankmovie_source
   DESKTOP_DIR: _bankmovie_source/bankmovie_desktop_v2_pack/desktop
 
@@ -48,6 +48,8 @@ jobs:
             'electron/local-eq-ui.js',
             'tests/local-eq-live.test.js',
             'tests/social-tooltip.test.js',
+            'tests/artwork-fallback.test.js',
+            'src/assets/artwork-placeholder.svg',
             'tests/local-equalizer-view.test.js',
             'tests/local-motion.test.js',
             'src/cinematic-entry.js',
@@ -207,6 +209,8 @@ jobs:
           node tests/site-discover-drag.test.js
           node tests/site-imdb.test.js
           node tests/cinematic-slider.test.js
+          node tests/artwork-fallback.test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --check src/smooth-scroll.js
           node --check src/discover/assets/js/bm-desktop-smooth-scroll.js
           node tests/ui-performance.test.js
