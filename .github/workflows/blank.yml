@@ -1,4 +1,4 @@
-name: Build BankMovie Player Pro Neo Download Studio Pro v1.1.0 with security audit x64 and ia32
+name: Build BankMovie Player Pro Neo Next Episode Fix v1.1.0 with security audit x64 and ia32
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-NEO-DOWNLOAD-STUDIO-PRO-x64-ia32.zip
+  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-NEO-NEXT-EPISODE-FIX-x64-ia32.zip
   EXTRACT_DIR: _bankmovie_source
   DESKTOP_DIR: _bankmovie_source/bankmovie_desktop_v2_pack/desktop
 
@@ -214,6 +214,8 @@ jobs:
           node --check electron/download-mini-renderer.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/download-studio.test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/boxoffice-studio.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/site-visual-parity.test.js
           node --check src/poster-drag.js
