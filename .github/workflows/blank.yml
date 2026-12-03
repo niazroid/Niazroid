@@ -1,4 +1,4 @@
-name: Build BankMovie Player Pro Neo Category Menu Fix v1.1.0 with security audit x64 and ia32
+name: Build BankMovie Player Pro Neo Default Avatar v1.1.0 with security audit x64 and ia32
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-NEO-CATEGORY-MENU-FIX-x64-ia32.zip
+  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-NEO-DEFAULT-AVATAR-x64-ia32.zip
   EXTRACT_DIR: _bankmovie_source
   DESKTOP_DIR: _bankmovie_source/bankmovie_desktop_v2_pack/desktop
 
@@ -195,6 +195,7 @@ jobs:
           node --check electron/watch-party-picker-renderer.js
           node tests/watch-party-picker.test.js
           node tests/site-profile-header.test.js
+          node tests/default-user-avatar.test.js
           node --check src/site-avatar-picker.js
           node --check src/site-avatar-catalog.js
           node tests/site-avatar-picker.test.js
