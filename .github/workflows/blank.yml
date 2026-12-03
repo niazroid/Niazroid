@@ -1,4 +1,4 @@
-name: Build BankMovie Player Pro Neo Light Site Parity v1.1.0 with security audit x64 and ia32
+name: Build BankMovie Player Pro Neo Light Site Parity Fix V2 v1.1.0 with security audit x64 and ia32
 
 on:
   workflow_dispatch:
@@ -10,7 +10,8 @@ permissions:
   contents: write
 
 env:
-  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-NEO-LIGHT-SITE-PARITY-FIX-x64-ia32.zip
+  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-NEO-LIGHT-SITE-PARITY-FIX-V2-x64-ia32.zip
+  SOURCE_SHA256: "085EF00EB50755B4E867B237DC45025CC21CCBBB9F3365D2A1C5CF099678E9FF"
   EXTRACT_DIR: _bankmovie_source
   DESKTOP_DIR: _bankmovie_source/bankmovie_desktop_v2_pack/desktop
 
@@ -34,6 +35,11 @@ jobs:
             Get-ChildItem -LiteralPath "${{ github.workspace }}" -Filter '*.zip' -File | Select-Object -ExpandProperty Name | ForEach-Object { Write-Host " - $_" }
             throw "Missing ${{ env.SOURCE_ZIP }} in repository root. Upload/commit the v1.1.0 source ZIP beside README (not the server patches)."
           }
+          $actualHash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
+          if ($actualHash -ne $env:SOURCE_SHA256) {
+            throw "Source ZIP SHA256 mismatch. Expected $env:SOURCE_SHA256; got $actualHash. Commit the matching FIX-V2 ZIP without modifying it."
+          }
+          Write-Host "PASS: Light Site Parity FIX-V2 source SHA256 verified: $actualHash"
           $dest = Join-Path "${{ github.workspace }}" "${{ env.EXTRACT_DIR }}"
           if (Test-Path $dest) { Remove-Item $dest -Recurse -Force }
           New-Item -ItemType Directory -Path $dest | Out-Null
