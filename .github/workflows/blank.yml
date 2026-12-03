@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-NEO-LIGHT-SITE-PARITY-x64-ia32.zip
+  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-NEO-LIGHT-SITE-PARITY-FIX-x64-ia32.zip
   EXTRACT_DIR: _bankmovie_source
   DESKTOP_DIR: _bankmovie_source/bankmovie_desktop_v2_pack/desktop
 
@@ -50,6 +50,7 @@ jobs:
             'tests/social-tooltip.test.js',
             'tests/artwork-fallback.test.js',
             'tests/next-cover-electron-runtime.test.js',
+            'tests/light-site-contrast-electron.test.js',
             'tests/next-cover-smoke.webp',
             'tests/next-cover-mpv-runtime.lua',
             'src/assets/artwork-placeholder.svg',
@@ -247,6 +248,7 @@ jobs:
           node tests/next-episode-cover.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npx --no-install electron tests/next-cover-electron-runtime.test.js
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npx --no-install electron tests/light-site-contrast-electron.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --check electron/local-player.js
