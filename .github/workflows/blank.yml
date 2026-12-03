@@ -1,4 +1,4 @@
-name: Build BankMovie Player Pro Neo Auth Studio Refined v1.1.0 with security audit x64 and ia32
+name: Build BankMovie Player Pro Neo Light Site Parity v1.1.0 with security audit x64 and ia32
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
   contents: write
 
 env:
-  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-NEO-AUTH-STUDIO-REFINED-x64-ia32.zip
+  SOURCE_ZIP: BankMovie-v1.1.0-MPV-PLAYER-PRO-NEO-LIGHT-SITE-PARITY-x64-ia32.zip
   EXTRACT_DIR: _bankmovie_source
   DESKTOP_DIR: _bankmovie_source/bankmovie_desktop_v2_pack/desktop
 
@@ -247,6 +247,7 @@ jobs:
           node tests/next-episode-cover.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           npx --no-install electron tests/next-cover-electron-runtime.test.js
+          npx --no-install electron tests/light-site-contrast-electron.test.js
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node --check electron/local-player.js
           node tests/local-player.test.js
