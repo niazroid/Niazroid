@@ -175,7 +175,7 @@ jobs:
               if hashlib.sha256((real_root/filename).read_bytes()).hexdigest() != expected_digest:
                   raise SystemExit('REAL_USER_POSTER_SOURCE_MISMATCH: '+filename)
           auth_source = src / 'AuthActivity.kt'
-          if hashlib.sha256(auth_source.read_bytes()).hexdigest() != '7ac6d269d8bcb1c8b3cc99bb58030ddc271d60a12fca0424a3e76c98e9c47096':
+          if hashlib.sha256(auth_source.read_bytes()).hexdigest() != 'f7b83bcb7b7b1f972caeb9945e76853df896e4a4a1d1ae5f4931932da97b374f':
               raise SystemExit('AUTH_BACKGROUND_SOURCE_HASH_MISMATCH')
           # The two redundant approval PNGs were omitted to keep the source
           # release lean. Runtime 4K/phone WebP images above are SHA-pinned.
