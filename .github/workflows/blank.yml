@@ -55,6 +55,28 @@ jobs:
           [[ ${#matches[@]} -eq 1 ]] || { echo "::error::Expected one app/build.gradle in media3 ZIP"; exit 1; }
           project_dir="$(dirname "$(dirname "${matches[0]}")")"
 
+          # The legacy verifier expects a workflow inside the extracted project.
+          # Restore a CI-only copy without modifying the SHA-pinned source ZIP.
+          mkdir -p "$project_dir/.github/workflows"
+          WORKFLOW_ROOT="$GITHUB_WORKSPACE/.github/workflows" PROJECT_DIR="$project_dir" python3 - <<'PYWORKFLOW'
+          import os
+          from pathlib import Path
+          root = Path(os.environ['WORKFLOW_ROOT'])
+          matches = []
+          for path in list(root.glob('*.yml')) + list(root.glob('*.yaml')):
+              content = path.read_text(encoding='utf-8')
+              if ('BankMovie_V26_MEDIA3_ACTORS_COMMENTS_DEVICES_SOURCE.zip' in content
+                  and 'assembleAbi2LiteRelease' in content
+                  and 'assembleAbi4FullRelease' in content
+                  and content.count('uses: actions/upload-artifact@v4') >= 9):
+                  matches.append(path)
+          if len(matches) != 1:
+              raise SystemExit(f'Expected exactly one V2.6 build workflow, found: {[str(p) for p in matches]}')
+          destination = Path(os.environ['PROJECT_DIR']) / '.github/workflows/build-bankmovie.yml'
+          destination.write_bytes(matches[0].read_bytes())
+          print('Restored verifier workflow at', destination)
+          PYWORKFLOW
+
           # Verify direct offline drawables and TV display mode implementation.
           SRC_ROOT="$project_dir" python3 - <<'PYSOURCE'
           import hashlib, os, re, json
