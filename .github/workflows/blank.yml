@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SOURCE_ZIP: BankMovie_V26_ACTORS_ALL_ARCHIVES_SOURCE.zip
+  SOURCE_ZIP: BankMovie_V26_UI_POLISH_LOGIN_COMMENTS_SOURCE.zip
 
 jobs:
   build:
@@ -42,7 +42,7 @@ jobs:
             echo "::error::Required source ZIP missing: $SOURCE_ZIP. Upload this exact ZIP to the repository root."
             exit 1
           }
-          echo "979b8127ef6977c927d864bb9a9f7ce47e53d180bd9a02dd0f0a7a077959dfde  $source_zip" | sha256sum --check --status || {
+          echo "4ee7bba0a2789b3ffabf7e38c44cb5bba729b76310e8107124904e0bf76832a8  $source_zip" | sha256sum --check --status || {
             echo '::error::Source ZIP checksum differs from the required BankMovie 2.6 release.'
             sha256sum "$source_zip"
             exit 1
@@ -65,7 +65,7 @@ jobs:
           matches = []
           for path in list(root.glob('*.yml')) + list(root.glob('*.yaml')):
               content = path.read_text(encoding='utf-8')
-              if ('BankMovie_V26_ACTORS_ALL_ARCHIVES_SOURCE.zip' in content
+              if ('BankMovie_V26_UI_POLISH_LOGIN_COMMENTS_SOURCE.zip' in content
                   and 'assembleAbi2LiteRelease' in content
                   and 'assembleAbi4FullRelease' in content
                   and content.count('uses: actions/upload-artifact@v4') >= 9):
@@ -84,7 +84,7 @@ jobs:
           root = Path(os.environ['SRC_ROOT'])
           src = root / 'app/src/main/java/ir/bankmoviee/app'
           expected = {
-              'MainActivity.kt': '5f1424b254f5fceab466edc0174c149051256c32ae1caa19d34f71a1c314a7ed',
+              'MainActivity.kt': '5b518a5dd05eaa8f6f87e315980e18c3c2aa414324d67ee1dedf37653c22001a',
               'BankmovieSmoothScrollView.kt': 'ad83ec7fed0b9600eb96f10f92c1a747c16ebc961e08ffc0d315abf55b54c8f1',
               'PlayerActivity.kt': '800129893528ac9acfe1505bfbb92558a2e892b7c2091f7cf6fc004e483b66a3',
               'Media3PlaybackBridge.kt': '61618dda1d3045f8f2bf1bcc9b732054b7c1b0772628bdbb159815a2e5209dfb',
@@ -175,7 +175,7 @@ jobs:
               if hashlib.sha256((real_root/filename).read_bytes()).hexdigest() != expected_digest:
                   raise SystemExit('REAL_USER_POSTER_SOURCE_MISMATCH: '+filename)
           auth_source = src / 'AuthActivity.kt'
-          if hashlib.sha256(auth_source.read_bytes()).hexdigest() != 'f7b83bcb7b7b1f972caeb9945e76853df896e4a4a1d1ae5f4931932da97b374f':
+          if hashlib.sha256(auth_source.read_bytes()).hexdigest() != 'e32d1f6206bd7ec2ac16dfa2651b2e81a3355a37c06f8af8405ed190c08919b1':
               raise SystemExit('AUTH_BACKGROUND_SOURCE_HASH_MISMATCH')
           # The two redundant approval PNGs were omitted to keep the source
           # release lean. Runtime 4K/phone WebP images above are SHA-pinned.
