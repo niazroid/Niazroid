@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SOURCE_ZIP: BankMovie_V26_UI_DEVICES_ACTORS_COMMENTS_SOURCE.zip
+  SOURCE_ZIP: BankMovie_V26_ACTORS_ALL_ARCHIVES_SOURCE.zip
 
 jobs:
   build:
@@ -42,7 +42,7 @@ jobs:
             echo "::error::Required source ZIP missing: $SOURCE_ZIP. Upload this exact ZIP to the repository root."
             exit 1
           }
-          echo "9595cdad9b796ae03a4ee922d9410d1429ad4da31b4249b6b127f51e5407bbfe  $source_zip" | sha256sum --check --status || {
+          echo "979b8127ef6977c927d864bb9a9f7ce47e53d180bd9a02dd0f0a7a077959dfde  $source_zip" | sha256sum --check --status || {
             echo '::error::Source ZIP checksum differs from the required BankMovie 2.6 release.'
             sha256sum "$source_zip"
             exit 1
@@ -65,7 +65,7 @@ jobs:
           matches = []
           for path in list(root.glob('*.yml')) + list(root.glob('*.yaml')):
               content = path.read_text(encoding='utf-8')
-              if ('BankMovie_V26_UI_DEVICES_ACTORS_COMMENTS_SOURCE.zip' in content
+              if ('BankMovie_V26_ACTORS_ALL_ARCHIVES_SOURCE.zip' in content
                   and 'assembleAbi2LiteRelease' in content
                   and 'assembleAbi4FullRelease' in content
                   and content.count('uses: actions/upload-artifact@v4') >= 9):
@@ -84,7 +84,7 @@ jobs:
           root = Path(os.environ['SRC_ROOT'])
           src = root / 'app/src/main/java/ir/bankmoviee/app'
           expected = {
-              'MainActivity.kt': '2650b3ea181654f871fa70cda2434fc36899a8a11f53997010baf669b9725530',
+              'MainActivity.kt': '5f1424b254f5fceab466edc0174c149051256c32ae1caa19d34f71a1c314a7ed',
               'BankmovieSmoothScrollView.kt': 'ad83ec7fed0b9600eb96f10f92c1a747c16ebc961e08ffc0d315abf55b54c8f1',
               'PlayerActivity.kt': '800129893528ac9acfe1505bfbb92558a2e892b7c2091f7cf6fc004e483b66a3',
               'Media3PlaybackBridge.kt': '61618dda1d3045f8f2bf1bcc9b732054b7c1b0772628bdbb159815a2e5209dfb',
@@ -323,7 +323,7 @@ jobs:
             echo 'app_update_icon=user_svg_download'
             echo 'error_buttons=inline_icons_clipped_no_second_art'
             echo 'tv_display_modes=fit_crop_stretch_measured'
-            echo 'zip_sha256=9595cdad9b796ae03a4ee922d9410d1429ad4da31b4249b6b127f51e5407bbfe'
+            echo 'zip_sha256=979b8127ef6977c927d864bb9a9f7ce47e53d180bd9a02dd0f0a7a077959dfde'
             echo "build_commit=$GITHUB_SHA"
             echo "build_run=$GITHUB_RUN_ID"
           } > "$project_dir/app/src/main/assets/bankmovie_source_proof.txt"
