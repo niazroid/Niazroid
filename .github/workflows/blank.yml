@@ -42,7 +42,7 @@ jobs:
             echo "::error::Required source ZIP missing: $SOURCE_ZIP. Upload this exact ZIP to the repository root."
             exit 1
           }
-          echo "1327685df77762633b1ba151990570c90b81fee3765c0d431c4152ffbd198e29  $source_zip" | sha256sum --check --status || {
+          echo "eb530f489709913b3d5dd46a6c2b9e66cd4a94bc26e89e45c0b8cc9683578e66  $source_zip" | sha256sum --check --status || {
             echo '::error::Source ZIP checksum differs from the required BankMovie 2.6 edited release.'
             sha256sum "$source_zip"
             exit 1
@@ -112,7 +112,7 @@ jobs:
               'BmNotice.kt': '63710f7e1db89a305c28f16e0ce2cb739524bb82e0190c1f8f8a0699c44cc7d3',
               'app/src/main/res/drawable/bm_v26_rating_star.xml': 'b7be3ed5659fbb22f6a3ff769c983ff49f719ebd8982fd680c4b1025ffa14606',
               'app/src/main/assets/bm_explorer_v17.css': 'f2d6118b3167a469cededa6559dc4114dd94669ec4c4a23124501e3735de95eb',
-              'MainActivity.kt': '49e609b03686986eab1e6cd5d025f2b928e0ecd781c4c9045bbb743aab7be8f1',
+              'MainActivity.kt': 'ace002a3c67a581e6ee91c1a48b22067322b083b067c227a25b121ae046efb29',
               'BankmovieSmoothScrollView.kt': 'ad83ec7fed0b9600eb96f10f92c1a747c16ebc961e08ffc0d315abf55b54c8f1',
               'PlayerActivity.kt': '4e05ca4f6362204f3620700f92be63f731e336d14e96bc135126348dcacdae27',
               'Media3PlaybackBridge.kt': '61618dda1d3045f8f2bf1bcc9b732054b7c1b0772628bdbb159815a2e5209dfb',
@@ -354,7 +354,7 @@ jobs:
             echo 'liquid_glass=device_local_toggle_native_surfaces_and_supported_dialog_blur'
             echo 'rating=optional_1_to_5_svg_radio_native_comment_add'
             echo 'actor_cache=scope_bound_5_min_single_flight_separate_portrait_lane'
-            echo 'zip_sha256=1327685df77762633b1ba151990570c90b81fee3765c0d431c4152ffbd198e29'
+            echo 'zip_sha256=eb530f489709913b3d5dd46a6c2b9e66cd4a94bc26e89e45c0b8cc9683578e66'
             echo "build_commit=$GITHUB_SHA"
             echo "build_run=$GITHUB_RUN_ID"
           } > "$project_dir/app/src/main/assets/bankmovie_source_proof.txt"
