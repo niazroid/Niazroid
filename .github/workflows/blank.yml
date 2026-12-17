@@ -1,4 +1,4 @@
-name: BankMovie 2.6 - Home Resume + Search + Devices - 8 APKs
+name: BankMovie 2.6 - Alerts + Profile + Playback History - 8 APKs
 
 # Build ONLY the pinned BankMovie 2.6 offline-genre & TV-resize ZIP. No stale-source fallback.
 # Existing app APIs and previous Android app versions remain untouched by this CI job.
@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SOURCE_ZIP: BankMovie_V26_HOME_RESUME_SEARCH_DEVICES_SOURCE.zip
+  SOURCE_ZIP: BankMovie_V26_ALERTS_PROFILE_PLAYED_SOURCE.zip
 
 jobs:
   build:
@@ -42,7 +42,7 @@ jobs:
             echo "::error::Required source ZIP missing: $SOURCE_ZIP. Upload this exact ZIP to the repository root."
             exit 1
           }
-          echo "bd9c6d8c7b3e32bfc67600063988a1cf2330cb56bbf0c62a69aa31707b6782b7  $source_zip" | sha256sum --check --status || {
+          echo "59677463797704753a1b83bb9ddd073e3d45bfe150213d222e80f940f81a177c  $source_zip" | sha256sum --check --status || {
             echo '::error::Source ZIP checksum differs from the required BankMovie 2.6 release.'
             sha256sum "$source_zip"
             exit 1
@@ -65,7 +65,7 @@ jobs:
           matches = []
           for path in list(root.glob('*.yml')) + list(root.glob('*.yaml')):
               content = path.read_text(encoding='utf-8')
-              if ('BankMovie_V26_HOME_RESUME_SEARCH_DEVICES_SOURCE.zip' in content
+              if ('BankMovie_V26_ALERTS_PROFILE_PLAYED_SOURCE.zip' in content
                   and 'assembleAbi2LiteRelease' in content
                   and 'assembleAbi4FullRelease' in content
                   and content.count('uses: actions/upload-artifact@v4') >= 9):
@@ -84,28 +84,30 @@ jobs:
           root = Path(os.environ['SRC_ROOT'])
           src = root / 'app/src/main/java/ir/bankmoviee/app'
           expected = {
+              'BmPlayed.kt': '28aabdbfab96e376487375e6f9e28ebb2ec12535fcc395e08feb22aca9d5296e',
+              'app/src/main/res/drawable/bm_notice_info.xml': '72e163a8b72b28a99e5dce7f2cb5f5b6f0f7e07b3cea16eb2ead11e3fc5d62ab',
               'UiPreferences.kt': '02db1a1c8577f23f8f69e94ce10e1e6170a90b93543908d431cabd773e795090',
               'BmLiquidGlass.kt': 'bc3f055c25d6960db2b574813dfc212af34c60aaa94d0a4f48f5b9ec36e919d4',
               'BmClawGlassSwitch.kt': '2a36f1802a2318d09c654321bf4c1622608df3c63674b6a7230f807dfce8b6f0',
               'BmCommentRatingView.kt': 'c22b0e1bda61ed3ea07aefc90ed29f01236568a085caf45a8eaa583bf729ae0c',
-              'OfflineLibraryActivity.kt': '9fa66dd3d0bf8e852ddba3614a461d4ae041bec01913618b57004365489bcdb8',
-              'DownloadsActivity.kt': '8be38ff1b0802e962efd11125f02d8a0704aaa16895d252f9e194e9cd60067c9',
-              'ExplorerActivity.kt': '9175072ef42efc605e21d6ba846f5835ea89b9dc9ff77ef4bfd86489a58005fb',
+              'OfflineLibraryActivity.kt': '19075987010fcb54df9dfbd78dabd68253032224b9fc419946ad256512ae38e9',
+              'DownloadsActivity.kt': 'fca624c97fe56912b8bb849f8235607f08c2d01f9de3f872cc035dd173d59f19',
+              'ExplorerActivity.kt': 'e800823aa9b2caef23b78adddd5c1e11364379703372e375c189994e028a8790',
               'OnboardingActivity.kt': 'c25bdd46bb32f982031682fe78ce210011705dfe4769b45f5fa61fa10f787f99',
-              'BmNotice.kt': '001f84d0938ddaac041e2f0053bc9d8b245dabd5375e7b6241bd5b8fe073f317',
+              'BmNotice.kt': '9ff1943d4883f26b72dc4b05a3765f690d607a0b2778640bbb22ca5e94f9afc5',
               'app/src/main/res/drawable/bm_v26_rating_star.xml': 'b7be3ed5659fbb22f6a3ff769c983ff49f719ebd8982fd680c4b1025ffa14606',
               'app/src/main/assets/bm_explorer_v17.css': 'f2d6118b3167a469cededa6559dc4114dd94669ec4c4a23124501e3735de95eb',
-              'MainActivity.kt': '5c64d0a29b28963cdf178a94052c51d76c708633f985bce06dab94e0ce3589ce',
+              'MainActivity.kt': '271678fb08697ad0fba94489a5d1c4d684c03ddedf35d81d4751b27e3d4087f9',
               'BankmovieSmoothScrollView.kt': 'ad83ec7fed0b9600eb96f10f92c1a747c16ebc961e08ffc0d315abf55b54c8f1',
-              'PlayerActivity.kt': '447faf1bee7d80a61009769956b4bb17d08c951fb8efe88d6a74ecc1c4676625',
+              'PlayerActivity.kt': '18acbb832f12ba7282cb34b303c13f30439ef3cebc07e147c19da56ad45abe92',
               'Media3PlaybackBridge.kt': '61618dda1d3045f8f2bf1bcc9b732054b7c1b0772628bdbb159815a2e5209dfb',
               'PosterDiskCache.kt': '54f80b558e73f57bd381ebbc816bee2255e8c9de7b9ebb5e38f0231702df817a',
               'BmDeviceStorage.kt': '2947c6f3da30d855d24f03bc2a6e17de46ef0e0b8d58d2e300e37e8d624a22a3',
               'app/build.gradle': '18666d1f25a1dbbe1d54f952119c48b0bba038e4b34c48e7211df388013c80f1',
               'ThemeWindowLoadingView.kt': '475814340ce5e91c3af1666d4f9a859cd2c4939a648b7901fe0bf078e3dc7336',
               'BmDiagnostics.kt': 'b2a351d94da313e62b94bd2e903bab284730483ca2d3b29a1991faaa779153fc',
-              'BankmovieApplication.kt': 'e69beb87d519c9fceaf3ba239322ffb01033b3e171a8443acbb037ea1de4c23c',
-              'TvAppUpdateActivity.kt': 'aa961ca526a09b33fb73f8d3669c8b99213e25c5d89a83a15c05d32bc7d9d1d8',
+              'BankmovieApplication.kt': '35b6396ba1fd7aa06ab50e42cedf7c7e86e1b3d558d5e8844f83ac3fbe99650f',
+              'TvAppUpdateActivity.kt': '0f58b2c963202178b97af2ae754cc02cbd673947b1f127b4ab2162c700dda86c',
               'BmV22Client.kt': '82d20e801fc906b5d33849942879f3e82e0d7030f91aad9bcca811ae1b91efd5',
               'WatchlistIdentity.kt': '7a0ab7007ea81572f06c4bf821b66d63324389c3cb69ff4ec7bd928341e0c81f',
               'AccountApi.kt': '1a2e3110ffcb56ab77b66bda40eb48ba4667baa43c6b5c851b355828e6dcf682',
@@ -186,7 +188,7 @@ jobs:
               if hashlib.sha256((real_root/filename).read_bytes()).hexdigest() != expected_digest:
                   raise SystemExit('REAL_USER_POSTER_SOURCE_MISMATCH: '+filename)
           auth_source = src / 'AuthActivity.kt'
-          if hashlib.sha256(auth_source.read_bytes()).hexdigest() != '1fe51d17a8fc30801d7574545d5c28564b5b05705cb556ea5abb4a1fbd67a026':
+          if hashlib.sha256(auth_source.read_bytes()).hexdigest() != '722fd118d67229385d05c0a2d62b4957a8ef796b869dbd1fe980a9a2f3fe9b06':
               raise SystemExit('AUTH_BACKGROUND_SOURCE_HASH_MISMATCH')
           # The two redundant approval PNGs were omitted to keep the source
           # release lean. Runtime 4K/phone WebP images above are SHA-pinned.
@@ -272,7 +274,7 @@ jobs:
           print('REQUIRED_BM25_USER_ORIGINAL_GENRES_TV_SOURCE_VERIFIED',len(keys),'keys / 25 original images')
           PYSOURCE
 
-          for verifier in verify_media3_migration.py verify_media3_playback_fixes.py verify_media3_ui_polish.py verify_bm25_ui.py verify_bm25_offline_genres_tv.py verify_bm25_unified_error_tv_genre.py verify_tv_smooth_cache_ui.py verify_bm25_preclaude_tv_rollback_clean_auth.py verify_bm25_tv_inapp_updater.py verify_bm25_technical_release_badges.py verify_bm_next_all_archives_mobile_contrast.py verify_bm25_tv_update_fix.py verify_update_notes_panel.py verify_bm25_storage_help_icons.py verify_bm25_archive_splash_skeleton_ui.py verify_bm25_splash_poster_motion.py verify_bm25_hd_splash_archive_watchlist.py verify_bm25_real_mosaic_auth.py verify_bm25_tv_splash_readability.py verify_bm25_tls_compat.py verify_bm_media_https_first_ui.py verify_bm_watchlist_fast_cards.py verify_bm26_features.py verify_bm26_liquid_glass_rating_cache.py verify_bm26_resume_search.py; do
+          for verifier in verify_media3_migration.py verify_media3_playback_fixes.py verify_media3_ui_polish.py verify_bm25_ui.py verify_bm25_offline_genres_tv.py verify_bm25_unified_error_tv_genre.py verify_tv_smooth_cache_ui.py verify_bm25_preclaude_tv_rollback_clean_auth.py verify_bm25_tv_inapp_updater.py verify_bm25_technical_release_badges.py verify_bm_next_all_archives_mobile_contrast.py verify_bm25_tv_update_fix.py verify_update_notes_panel.py verify_bm25_storage_help_icons.py verify_bm25_archive_splash_skeleton_ui.py verify_bm25_splash_poster_motion.py verify_bm25_hd_splash_archive_watchlist.py verify_bm25_real_mosaic_auth.py verify_bm25_tv_splash_readability.py verify_bm25_tls_compat.py verify_bm_media_https_first_ui.py verify_bm_watchlist_fast_cards.py verify_bm26_features.py verify_bm26_liquid_glass_rating_cache.py verify_bm26_resume_search.py verify_bm26_alerts_profile.py; do
             [[ -s "$project_dir/$verifier" ]] || { echo "::error::Missing required source verifier $verifier"; exit 1; }
             python3 "$project_dir/$verifier"
           done
@@ -337,7 +339,7 @@ jobs:
             echo 'liquid_glass=device_local_toggle_native_surfaces_and_supported_dialog_blur'
             echo 'rating=optional_1_to_5_svg_radio_native_comment_add'
             echo 'actor_cache=scope_bound_5_min_single_flight_separate_portrait_lane'
-            echo 'zip_sha256=bd9c6d8c7b3e32bfc67600063988a1cf2330cb56bbf0c62a69aa31707b6782b7'
+            echo 'zip_sha256=59677463797704753a1b83bb9ddd073e3d45bfe150213d222e80f940f81a177c'
             echo "build_commit=$GITHUB_SHA"
             echo "build_run=$GITHUB_RUN_ID"
           } > "$project_dir/app/src/main/assets/bankmovie_source_proof.txt"
