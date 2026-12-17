@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SOURCE_ZIP: BankMovie_V26_COMPLETED_SOURCE.zip
+  SOURCE_ZIP: BankMovie_V26_COMPLETED_FIXED_SOURCE.zip
 
 jobs:
   build:
@@ -42,7 +42,7 @@ jobs:
             echo "::error::Required source ZIP missing: $SOURCE_ZIP. Upload this exact ZIP to the repository root."
             exit 1
           }
-          echo "d574970b6ceabcb9d322bd5e0452b32d01928a24b48571842e389ff3e1d144c5  $source_zip" | sha256sum --check --status || {
+          echo "0f8498528971aef68370579201bf60cb4fc17ce2255dd965f21d335e78886649  $source_zip" | sha256sum --check --status || {
             echo '::error::Source ZIP checksum differs from the required BankMovie 2.6 release.'
             sha256sum "$source_zip"
             exit 1
@@ -65,7 +65,7 @@ jobs:
           matches = []
           for path in list(root.glob('*.yml')) + list(root.glob('*.yaml')):
               content = path.read_text(encoding='utf-8')
-              if ('BankMovie_V26_COMPLETED_SOURCE.zip' in content
+              if ('BankMovie_V26_COMPLETED_FIXED_SOURCE.zip' in content
                   and 'assembleAbi2LiteRelease' in content
                   and 'assembleAbi4FullRelease' in content
                   and content.count('uses: actions/upload-artifact@v4') >= 9):
@@ -347,7 +347,7 @@ jobs:
             echo 'liquid_glass=device_local_toggle_native_surfaces_and_supported_dialog_blur'
             echo 'rating=optional_1_to_5_svg_radio_native_comment_add'
             echo 'actor_cache=scope_bound_5_min_single_flight_separate_portrait_lane'
-            echo 'zip_sha256=d574970b6ceabcb9d322bd5e0452b32d01928a24b48571842e389ff3e1d144c5'
+            echo 'zip_sha256=0f8498528971aef68370579201bf60cb4fc17ce2255dd965f21d335e78886649'
             echo "build_commit=$GITHUB_SHA"
             echo "build_run=$GITHUB_RUN_ID"
           } > "$project_dir/app/src/main/assets/bankmovie_source_proof.txt"
