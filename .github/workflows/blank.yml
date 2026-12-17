@@ -42,7 +42,7 @@ jobs:
             echo "::error::Required source ZIP missing: $SOURCE_ZIP. Upload this exact ZIP to the repository root."
             exit 1
           }
-          echo "e629eac14d37ff1fcf6d1224858c83d6846c882c52834c537cd1d052312e464e  $source_zip" | sha256sum --check --status || {
+          echo "1327685df77762633b1ba151990570c90b81fee3765c0d431c4152ffbd198e29  $source_zip" | sha256sum --check --status || {
             echo '::error::Source ZIP checksum differs from the required BankMovie 2.6 edited release.'
             sha256sum "$source_zip"
             exit 1
@@ -93,8 +93,12 @@ jobs:
               'app/src/main/assets/bm_recovery.js': '95d7e780a66b1b43f4444b9273998074b9479ccde5f7fc23f366ea256e304119',
               'app/src/main/res/drawable/bm_ic_continue_watch.xml': '737fb766e5000908b81fffef62e2fd43ac1ffbf1e883f251ff1f7527ce30c6ff',
               'app/src/main/res/drawable/bm_ic_cast_group_v21.xml': '142a6703827cc1ce4d893d8aecafe3b3ff26a940c5fdb9bd86df0522b26b3a66',
-              'app/src/main/res/drawable-nodpi/bm_art_continue_watch.png': '9f4c3eab95e4108f019a4ca8ad1e0a61218581b410b66eacecd6fed8618f9cfb',
-              'app/src/main/res/drawable-nodpi/bm_art_cast_group.png': '448b903c197b67393a7d6052a1358db86291eabf41f83f0fd481f49d8818ebd1',
+              'app/src/main/res/drawable-nodpi/bm_art_continue_watch.png': 'b62422acfb9f9a3cb77fffa1dde97779c9ab0f556f4f674cafc243a6589af7d9',
+              'app/src/main/res/drawable-nodpi/bm_art_cast_group.png': '58b1333538385a89e5ae33a911936dd3ac2b4d536b9dce1d5ea135b5e5bb569b',
+              'app/src/main/res/drawable/bm_vip_plan_ship.xml': 'ebca168a8020a9bcc1704bc63391ccf2997938ae1e9b91bd62ef0f190561315c',
+              'app/src/main/res/drawable/bm_vip_plan_submarine.xml': '6d7cd052ac0d938d295b38d5aade67907c3e4c26e6b1677d3ab52f900289c77f',
+              'app/src/main/res/drawable/bm_vip_plan_helicopter.xml': '0ed6706b4c6718aa22f90eaca464ac416a77ff62855b1284306852633d39cb89',
+              'app/src/main/res/drawable/bm_vip_plan_spacecraft.xml': '773ad675ba1939c663cdddaceea6e1d10cb651d9b3ebbee9c5309edaac9b3143',
               'BmPlayed.kt': '28aabdbfab96e376487375e6f9e28ebb2ec12535fcc395e08feb22aca9d5296e',
               'app/src/main/res/drawable/bm_notice_info.xml': '72e163a8b72b28a99e5dce7f2cb5f5b6f0f7e07b3cea16eb2ead11e3fc5d62ab',
               'UiPreferences.kt': '02db1a1c8577f23f8f69e94ce10e1e6170a90b93543908d431cabd773e795090',
@@ -108,7 +112,7 @@ jobs:
               'BmNotice.kt': '63710f7e1db89a305c28f16e0ce2cb739524bb82e0190c1f8f8a0699c44cc7d3',
               'app/src/main/res/drawable/bm_v26_rating_star.xml': 'b7be3ed5659fbb22f6a3ff769c983ff49f719ebd8982fd680c4b1025ffa14606',
               'app/src/main/assets/bm_explorer_v17.css': 'f2d6118b3167a469cededa6559dc4114dd94669ec4c4a23124501e3735de95eb',
-              'MainActivity.kt': '3d9cd142532a97d200864b9622ce8e1448fa6117862f5f6281ee53a4ede99fb5',
+              'MainActivity.kt': '49e609b03686986eab1e6cd5d025f2b928e0ecd781c4c9045bbb743aab7be8f1',
               'BankmovieSmoothScrollView.kt': 'ad83ec7fed0b9600eb96f10f92c1a747c16ebc961e08ffc0d315abf55b54c8f1',
               'PlayerActivity.kt': '4e05ca4f6362204f3620700f92be63f731e336d14e96bc135126348dcacdae27',
               'Media3PlaybackBridge.kt': '61618dda1d3045f8f2bf1bcc9b732054b7c1b0772628bdbb159815a2e5209dfb',
@@ -350,7 +354,7 @@ jobs:
             echo 'liquid_glass=device_local_toggle_native_surfaces_and_supported_dialog_blur'
             echo 'rating=optional_1_to_5_svg_radio_native_comment_add'
             echo 'actor_cache=scope_bound_5_min_single_flight_separate_portrait_lane'
-            echo 'zip_sha256=e629eac14d37ff1fcf6d1224858c83d6846c882c52834c537cd1d052312e464e'
+            echo 'zip_sha256=1327685df77762633b1ba151990570c90b81fee3765c0d431c4152ffbd198e29'
             echo "build_commit=$GITHUB_SHA"
             echo "build_run=$GITHUB_RUN_ID"
           } > "$project_dir/app/src/main/assets/bankmovie_source_proof.txt"
