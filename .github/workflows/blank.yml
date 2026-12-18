@@ -42,7 +42,7 @@ jobs:
             echo "::error::Required source ZIP missing: $SOURCE_ZIP. Upload this exact ZIP to the repository root."
             exit 1
           }
-          echo "66c934b7aa1eca544088922a873e0be236ed469fa5a16c78837efe5b7ea739a4  $source_zip" | sha256sum --check --status || {
+          echo "61ed618305aa287a14c6139dba378bed1507162d018f8a0d73a10743d741f764  $source_zip" | sha256sum --check --status || {
             echo '::error::Source ZIP checksum differs from the required BankMovie 2.6 edited release.'
             sha256sum "$source_zip"
             exit 1
@@ -121,7 +121,7 @@ jobs:
               'BmNotice.kt': '63710f7e1db89a305c28f16e0ce2cb739524bb82e0190c1f8f8a0699c44cc7d3',
               'app/src/main/res/drawable/bm_v26_rating_star.xml': 'b7be3ed5659fbb22f6a3ff769c983ff49f719ebd8982fd680c4b1025ffa14606',
               'app/src/main/assets/bm_explorer_v17.css': 'f2d6118b3167a469cededa6559dc4114dd94669ec4c4a23124501e3735de95eb',
-              'MainActivity.kt': 'e696f53f9195fd9061f31bd650abd94047b5713005933e146f8a8c1d5833b6c1',
+              'MainActivity.kt': '165ae3ad5752c652ebca7f3aa137400d9b457e74f89028134f6e0390809c7813',
               'BankmovieSmoothScrollView.kt': 'dacf42aeb3ece10727a31302131d77a4835debd88e35312b702d69f333af2581',
               'PlayerActivity.kt': '4e05ca4f6362204f3620700f92be63f731e336d14e96bc135126348dcacdae27',
               'Media3PlaybackBridge.kt': '61618dda1d3045f8f2bf1bcc9b732054b7c1b0772628bdbb159815a2e5209dfb',
@@ -363,7 +363,7 @@ jobs:
             echo 'liquid_glass=device_local_toggle_native_surfaces_and_supported_dialog_blur'
             echo 'rating=optional_1_to_5_svg_radio_native_comment_add'
             echo 'actor_cache=scope_bound_5_min_single_flight_separate_portrait_lane'
-            echo 'zip_sha256=66c934b7aa1eca544088922a873e0be236ed469fa5a16c78837efe5b7ea739a4'
+            echo 'zip_sha256=61ed618305aa287a14c6139dba378bed1507162d018f8a0d73a10743d741f764'
             echo "build_commit=$GITHUB_SHA"
             echo "build_run=$GITHUB_RUN_ID"
           } > "$project_dir/app/src/main/assets/bankmovie_source_proof.txt"
@@ -734,7 +734,7 @@ jobs:
               echo "::error::Gradle stopped with exit code $status (attempt $attempt/$max_attempts). See Job summary or failure log artifact for compiler diagnostics."
               echo "::group::Gradle root-cause lines"
               # Kotlin 2.x may format its compiler diagnostics with or without an `e:` prefix.
-              grep -n -Ei '(^e: |(^|[[:space:]])error: |Unresolved reference|^> Task .* FAILED|^FAILURE:|^\* What went wrong:|^Execution failed for task|^> .*Exception|^> Could not|^Caused by:|^\[ERROR\]' "$log_file" | tail -n 90 || true
+              grep -n -Ei '(^e: |(^|[[:space:]])error: |Unresolved reference|^> Task .* FAILED|^FAILURE:|^\* What went wrong:|^Execution failed for task|^> .*Exception|^> Could not|^Caused by:|^\[ERROR\])' "$log_file" | tail -n 90 || true
               echo '--- Last 120 Gradle log lines ---'
               tail -n 120 "$log_file" || true
               echo '::endgroup::'
@@ -743,7 +743,7 @@ jobs:
                   echo '### BankMovie Gradle failed'
                   echo 'Compiler / Gradle diagnosis:'
                   echo '```text'
-                  grep -n -Ei '(^e: |(^|[[:space:]])error: |Unresolved reference|^> Task .* FAILED|^FAILURE:|^\* What went wrong:|^Execution failed for task|^> .*Exception|^> Could not|^Caused by:|^\[ERROR\]' "$log_file" | tail -n 80 || true
+                  grep -n -Ei '(^e: |(^|[[:space:]])error: |Unresolved reference|^> Task .* FAILED|^FAILURE:|^\* What went wrong:|^Execution failed for task|^> .*Exception|^> Could not|^Caused by:|^\[ERROR\])' "$log_file" | tail -n 80 || true
                   echo '```'
                   echo 'If that is insufficient, download artifact `Bankmovie-2.6-Media3-Gradle-Error-Log`.'
                 } >> "$GITHUB_STEP_SUMMARY"
