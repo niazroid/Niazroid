@@ -42,7 +42,7 @@ jobs:
             echo "::error::Required source ZIP missing: $SOURCE_ZIP. Upload this exact ZIP to the repository root."
             exit 1
           }
-          echo "3017e93f51cf8874e532d743be24d7ffe7061baea1d53072e8ce397f9ceaa873  $source_zip" | sha256sum --check --status || {
+          echo "8e00edc68a4de5695456da3b45e833d4e2cbbf432a178af0a65d6d5395ce8daa  $source_zip" | sha256sum --check --status || {
             echo '::error::Source ZIP checksum differs from the required BankMovie 2.6 edited release.'
             sha256sum "$source_zip"
             exit 1
@@ -363,7 +363,7 @@ jobs:
             echo 'liquid_glass=device_local_toggle_native_surfaces_and_supported_dialog_blur'
             echo 'rating=optional_1_to_5_svg_radio_native_comment_add'
             echo 'actor_cache=scope_bound_5_min_single_flight_separate_portrait_lane'
-            echo 'zip_sha256=3017e93f51cf8874e532d743be24d7ffe7061baea1d53072e8ce397f9ceaa873'
+            echo 'zip_sha256=8e00edc68a4de5695456da3b45e833d4e2cbbf432a178af0a65d6d5395ce8daa'
             echo "build_commit=$GITHUB_SHA"
             echo "build_run=$GITHUB_RUN_ID"
           } > "$project_dir/app/src/main/assets/bankmovie_source_proof.txt"
