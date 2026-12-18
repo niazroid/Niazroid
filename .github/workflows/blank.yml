@@ -1,6 +1,6 @@
-name: BankMovie 2.6 - Edited Source - 8 APKs
+name: BankMovie 2.6 - Title Gate + Sheets - 8 APKs
 
-# Build ONLY the pinned BankMovie 2.6 edited source ZIP. No stale-source fallback.
+# Build ONLY the pinned BankMovie 2.6 offline-genre & TV-resize ZIP. No stale-source fallback.
 # Existing app APIs and previous Android app versions remain untouched by this CI job.
 
 on:
@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  SOURCE_ZIP: BankMovie_V26_EDITED_SOURCE.zip
+  SOURCE_ZIP: BankMovie_V26_COMPLETED_FIXED_SOURCE.zip
 
 jobs:
   build:
@@ -42,8 +42,8 @@ jobs:
             echo "::error::Required source ZIP missing: $SOURCE_ZIP. Upload this exact ZIP to the repository root."
             exit 1
           }
-          echo "b3d4635e34f5892e12167f5da5cc1504cafb3acb05b26b4c738124e22b62fce9  $source_zip" | sha256sum --check --status || {
-            echo '::error::Source ZIP checksum differs from the required BankMovie 2.6 edited release.'
+          echo "0f8498528971aef68370579201bf60cb4fc17ce2255dd965f21d335e78886649  $source_zip" | sha256sum --check --status || {
+            echo '::error::Source ZIP checksum differs from the required BankMovie 2.6 release.'
             sha256sum "$source_zip"
             exit 1
           }
@@ -65,7 +65,7 @@ jobs:
           matches = []
           for path in list(root.glob('*.yml')) + list(root.glob('*.yaml')):
               content = path.read_text(encoding='utf-8')
-              if ('BankMovie_V26_EDITED_SOURCE.zip' in content
+              if ('BankMovie_V26_COMPLETED_FIXED_SOURCE.zip' in content
                   and 'assembleAbi2LiteRelease' in content
                   and 'assembleAbi4FullRelease' in content
                   and content.count('uses: actions/upload-artifact@v4') >= 9):
@@ -85,45 +85,29 @@ jobs:
           src = root / 'app/src/main/java/ir/bankmoviee/app'
           expected = {
               'BmSheetDrag.kt': '664087c6382603b3d154dc0d080e62faf231f3178b222919af90b100e9fe6c7f',
-              'BmFolderCardView.kt': '64c0b66028337a0a29e776b1866de234fa1f0511cd23823ee04275c79343aa2a',
               'app/src/main/res/drawable/bm_member_enter.xml': '44dbd258125e60c3885d20b35dc39cc4db8ff640f9758f1d122c5aba53d4d8d3',
               'app/src/main/res/drawable/bm_member_secure.xml': '2688e24def3727300c24272d82e28f42617a2752d26c49eed70c70c100c704ca',
               'app/src/main/res/drawable/bm_member_add.xml': 'b4b7af864cea7c13eb1880351ab0a0a59e6d8d578b4d7aaa254d591d8f5579dc',
-              'BmRecovery.kt': '57ce1ae89a8e53a142ada349ffb3c47f1d68069f6bcc17a59c7e22e48b141c02',
-              'app/src/main/assets/bm_recovery.js': '95d7e780a66b1b43f4444b9273998074b9479ccde5f7fc23f366ea256e304119',
-              'app/src/main/res/drawable/bm_ic_continue_watch.xml': '737fb766e5000908b81fffef62e2fd43ac1ffbf1e883f251ff1f7527ce30c6ff',
-              'app/src/main/res/drawable/bm_ic_cast_group_v21.xml': '142a6703827cc1ce4d893d8aecafe3b3ff26a940c5fdb9bd86df0522b26b3a66',
-              'app/src/main/res/drawable-nodpi/bm_art_continue_watch.png': 'b62422acfb9f9a3cb77fffa1dde97779c9ab0f556f4f674cafc243a6589af7d9',
-              'app/src/main/res/drawable-nodpi/bm_art_cast_group.png': '58b1333538385a89e5ae33a911936dd3ac2b4d536b9dce1d5ea135b5e5bb569b',
-              'app/src/main/res/drawable/bm_vip_plan_ship.xml': 'ebca168a8020a9bcc1704bc63391ccf2997938ae1e9b91bd62ef0f190561315c',
-              'app/src/main/res/drawable/bm_vip_plan_submarine.xml': '6d7cd052ac0d938d295b38d5aade67907c3e4c26e6b1677d3ab52f900289c77f',
-              'app/src/main/res/drawable/bm_vip_plan_helicopter.xml': '0ed6706b4c6718aa22f90eaca464ac416a77ff62855b1284306852633d39cb89',
-              'app/src/main/res/drawable/bm_vip_plan_spacecraft.xml': '773ad675ba1939c663cdddaceea6e1d10cb651d9b3ebbee9c5309edaac9b3143',
-              'app/src/main/res/drawable/bm_ic_vip_chevron_user.xml': '2a2a42a9c98db165999fabe78253468f09c2af87b2270d959d9aaba05e5404ec',
-              'app/src/main/res/drawable/bm_ic_send_user.xml': '6cea23a16f35471bcd9d044758c3e6dc25a17beddd1df783e1f7f0f4b8cd0587',
-              'app/src/main/res/drawable/bm_ic_comment_badge_user.xml': '2cdf21d86dc217b567ed2b5260370654d04b8c2a33f56482f698d2d926493262',
-              'app/src/main/res/drawable/bm_ic_change_password_hero.xml': '39d4996c2d5952795aa567b9f37dc453fa3716839169437da576d23e12b9c0d6',
-              'app/src/main/res/drawable/bm_ic_ava_download.xml': 'e0fc974990c968054eddd41208e04bf2589f5bfa913856671b5f9493640ce238',
-              'app/src/main/res/drawable/bm_ic_ava_play_circle.xml': '0506d1cf77ee4d8b21545f3621dffb585db7181a2b6ebb6328ad89cb277907a1',
-              'app/src/main/res/drawable/bm_ic_ava_trailer.xml': 'b44257238592f1b3d5410a7203fa79cbdbe7605ee2599ffddf352834ad83910c',
-              'app/src/main/res/drawable/bm_ic_ava_bookmark.xml': '5062d76b621584e736edf54e9b824d34a1d5d8f9770904f1d4acfbaff9bd9b03',
-              'app/src/main/res/drawable/bm_ic_ava_bookmark_fill.xml': '60a91c8837d92e80dbc1b90091c925200967e5472293e90973deb1b00f0f8e87',
+              'BmRecovery.kt': 'a05924fb6f1323909ecb7b0dfe82e7dc19d54b6d5fa03eb54962d533a2d20e17',
+              'app/src/main/assets/bm_recovery.js': '18416b10012d3394166ba557c72e9798d9e7863868b3a989cdd46db6d6ea1b16',
+              'app/src/main/res/drawable/bm_ic_continue_watch.xml': '62d7cad2313e779d063c3c9b1d46cf2add079a72ab3edc53ea69eb25350c63df',
+              'app/src/main/res/drawable/bm_ic_cast_group_v21.xml': 'da0c2629441023c5adec81b00a0b81e8bf5678895754329003cf1026e245e140',
               'BmPlayed.kt': '28aabdbfab96e376487375e6f9e28ebb2ec12535fcc395e08feb22aca9d5296e',
               'app/src/main/res/drawable/bm_notice_info.xml': '72e163a8b72b28a99e5dce7f2cb5f5b6f0f7e07b3cea16eb2ead11e3fc5d62ab',
-              'UiPreferences.kt': 'b9933c40c762df6149cb5f1b5e57da7d17c6695e494f69ac3230041bcb2a44cc',
+              'UiPreferences.kt': '02db1a1c8577f23f8f69e94ce10e1e6170a90b93543908d431cabd773e795090',
               'BmLiquidGlass.kt': 'bc3f055c25d6960db2b574813dfc212af34c60aaa94d0a4f48f5b9ec36e919d4',
               'BmClawGlassSwitch.kt': '2a36f1802a2318d09c654321bf4c1622608df3c63674b6a7230f807dfce8b6f0',
               'BmCommentRatingView.kt': 'c22b0e1bda61ed3ea07aefc90ed29f01236568a085caf45a8eaa583bf729ae0c',
-              'OfflineLibraryActivity.kt': 'c961350e566092b561371543b92b951ad8dd3c5ac8d16ae8e233b368e1f95e75',
-              'DownloadsActivity.kt': '50d6053a036df48a21580153cbea4be35cd29ce7fbecef48488c75080c184b97',
-              'ExplorerActivity.kt': 'f9c0c36074d4ef00064ee882a202bb4a96fe1acdb31326780a7c96f625f52060',
-              'OnboardingActivity.kt': 'f76e55273b3f0a623123dcfea2661beab9bd2a28c6246eeaf32b9718ebc0039e',
-              'BmNotice.kt': '63710f7e1db89a305c28f16e0ce2cb739524bb82e0190c1f8f8a0699c44cc7d3',
+              'OfflineLibraryActivity.kt': '19075987010fcb54df9dfbd78dabd68253032224b9fc419946ad256512ae38e9',
+              'DownloadsActivity.kt': '5843966964b3fd901fd9cec94d4d9f8d5293e5ba2a76d4c408eb1a528677221e',
+              'ExplorerActivity.kt': 'e800823aa9b2caef23b78adddd5c1e11364379703372e375c189994e028a8790',
+              'OnboardingActivity.kt': 'c25bdd46bb32f982031682fe78ce210011705dfe4769b45f5fa61fa10f787f99',
+              'BmNotice.kt': '9ff1943d4883f26b72dc4b05a3765f690d607a0b2778640bbb22ca5e94f9afc5',
               'app/src/main/res/drawable/bm_v26_rating_star.xml': 'b7be3ed5659fbb22f6a3ff769c983ff49f719ebd8982fd680c4b1025ffa14606',
               'app/src/main/assets/bm_explorer_v17.css': 'f2d6118b3167a469cededa6559dc4114dd94669ec4c4a23124501e3735de95eb',
-              'MainActivity.kt': '769f7bf42d16b17053899a986c2c213b4e002ea3542a06f8f5ced981dcac85fa',
-              'BankmovieSmoothScrollView.kt': 'dacf42aeb3ece10727a31302131d77a4835debd88e35312b702d69f333af2581',
-              'PlayerActivity.kt': '4e05ca4f6362204f3620700f92be63f731e336d14e96bc135126348dcacdae27',
+              'MainActivity.kt': '987705c04f8a098ba317425cd641cbb7e99850a18d6817865d1df8d55fb2d47e',
+              'BankmovieSmoothScrollView.kt': 'ad83ec7fed0b9600eb96f10f92c1a747c16ebc961e08ffc0d315abf55b54c8f1',
+              'PlayerActivity.kt': '98cb5390e9e76ac7096e361c9effc752e5f29727befe3fe51bbed2fdf2ebb9dd',
               'Media3PlaybackBridge.kt': '61618dda1d3045f8f2bf1bcc9b732054b7c1b0772628bdbb159815a2e5209dfb',
               'PosterDiskCache.kt': '54f80b558e73f57bd381ebbc816bee2255e8c9de7b9ebb5e38f0231702df817a',
               'BmDeviceStorage.kt': '2947c6f3da30d855d24f03bc2a6e17de46ef0e0b8d58d2e300e37e8d624a22a3',
@@ -212,7 +196,7 @@ jobs:
               if hashlib.sha256((real_root/filename).read_bytes()).hexdigest() != expected_digest:
                   raise SystemExit('REAL_USER_POSTER_SOURCE_MISMATCH: '+filename)
           auth_source = src / 'AuthActivity.kt'
-          if hashlib.sha256(auth_source.read_bytes()).hexdigest() != 'da152011ee08accaac25be63f0586a83181ece1a02fae5bd88ce3854cbb3226e':
+          if hashlib.sha256(auth_source.read_bytes()).hexdigest() != 'b285aaf9721c19447fe60aef00f47eaf7716b9c3c967c20b041e986156488486':
               raise SystemExit('AUTH_BACKGROUND_SOURCE_HASH_MISMATCH')
           # The two redundant approval PNGs were omitted to keep the source
           # release lean. Runtime 4K/phone WebP images above are SHA-pinned.
@@ -363,7 +347,7 @@ jobs:
             echo 'liquid_glass=device_local_toggle_native_surfaces_and_supported_dialog_blur'
             echo 'rating=optional_1_to_5_svg_radio_native_comment_add'
             echo 'actor_cache=scope_bound_5_min_single_flight_separate_portrait_lane'
-            echo 'zip_sha256=b3d4635e34f5892e12167f5da5cc1504cafb3acb05b26b4c738124e22b62fce9'
+            echo 'zip_sha256=0f8498528971aef68370579201bf60cb4fc17ce2255dd965f21d335e78886649'
             echo "build_commit=$GITHUB_SHA"
             echo "build_run=$GITHUB_RUN_ID"
           } > "$project_dir/app/src/main/assets/bankmovie_source_proof.txt"
@@ -734,7 +718,7 @@ jobs:
               echo "::error::Gradle stopped with exit code $status (attempt $attempt/$max_attempts). See Job summary or failure log artifact for compiler diagnostics."
               echo "::group::Gradle root-cause lines"
               # Kotlin 2.x may format its compiler diagnostics with or without an `e:` prefix.
-              grep -n -Ei '(^e: |(^|[[:space:]])error: |Unresolved reference|^> Task .* FAILED|^FAILURE:|^\* What went wrong:|^Execution failed for task|^> .*Exception|^> Could not|^Caused by:|^\[ERROR\])' "$log_file" | tail -n 90 || true
+              grep -n -Ei '(^e: |(^|[[:space:]])error: |Unresolved reference|^> Task .* FAILED|^FAILURE:|^\* What went wrong:|^Execution failed for task|^> .*Exception|^> Could not|^Caused by:|^\[ERROR\]' "$log_file" | tail -n 90 || true
               echo '--- Last 120 Gradle log lines ---'
               tail -n 120 "$log_file" || true
               echo '::endgroup::'
@@ -743,7 +727,7 @@ jobs:
                   echo '### BankMovie Gradle failed'
                   echo 'Compiler / Gradle diagnosis:'
                   echo '```text'
-                  grep -n -Ei '(^e: |(^|[[:space:]])error: |Unresolved reference|^> Task .* FAILED|^FAILURE:|^\* What went wrong:|^Execution failed for task|^> .*Exception|^> Could not|^Caused by:|^\[ERROR\])' "$log_file" | tail -n 80 || true
+                  grep -n -Ei '(^e: |(^|[[:space:]])error: |Unresolved reference|^> Task .* FAILED|^FAILURE:|^\* What went wrong:|^Execution failed for task|^> .*Exception|^> Could not|^Caused by:|^\[ERROR\]' "$log_file" | tail -n 80 || true
                   echo '```'
                   echo 'If that is insufficient, download artifact `Bankmovie-2.6-Media3-Gradle-Error-Log`.'
                 } >> "$GITHUB_STEP_SUMMARY"
