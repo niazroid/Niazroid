@@ -42,7 +42,7 @@ jobs:
             echo "::error::Required source ZIP missing: $SOURCE_ZIP. Upload this exact ZIP to the repository root."
             exit 1
           }
-          echo "715cd1cf69aa2b2fd77e69b3f319614fe7df6bdc7dccbccbf9f3dac5d0fb696b  $source_zip" | sha256sum --check --status || {
+          echo "78209666ddcc91b7a111b949edc33636ab6c6a896c98d39da8db75615e07a2e2  $source_zip" | sha256sum --check --status || {
             echo '::error::Source ZIP checksum differs from the required BankMovie 2.6 edited release.'
             sha256sum "$source_zip"
             exit 1
@@ -212,7 +212,7 @@ jobs:
               if hashlib.sha256((real_root/filename).read_bytes()).hexdigest() != expected_digest:
                   raise SystemExit('REAL_USER_POSTER_SOURCE_MISMATCH: '+filename)
           auth_source = src / 'AuthActivity.kt'
-          if hashlib.sha256(auth_source.read_bytes()).hexdigest() != '2900d3057e84a90aaf68fd0a5f3e046983109505bb0e0037b08e82bc9d0f2f12':
+          if hashlib.sha256(auth_source.read_bytes()).hexdigest() != '6fa5d521e4404f258550fd82237d0f23d1b6991752411c63a016c46aea376c45':
               raise SystemExit('AUTH_BACKGROUND_SOURCE_HASH_MISMATCH')
           # The two redundant approval PNGs were omitted to keep the source
           # release lean. Runtime 4K/phone WebP images above are SHA-pinned.
@@ -363,7 +363,7 @@ jobs:
             echo 'liquid_glass=device_local_toggle_native_surfaces_and_supported_dialog_blur'
             echo 'rating=optional_1_to_5_svg_radio_native_comment_add'
             echo 'actor_cache=scope_bound_5_min_single_flight_separate_portrait_lane'
-            echo 'zip_sha256=715cd1cf69aa2b2fd77e69b3f319614fe7df6bdc7dccbccbf9f3dac5d0fb696b'
+            echo 'zip_sha256=78209666ddcc91b7a111b949edc33636ab6c6a896c98d39da8db75615e07a2e2'
             echo "build_commit=$GITHUB_SHA"
             echo "build_run=$GITHUB_RUN_ID"
           } > "$project_dir/app/src/main/assets/bankmovie_source_proof.txt"
