@@ -42,7 +42,7 @@ jobs:
             echo "::error::Required source ZIP missing: $SOURCE_ZIP. Upload this exact ZIP to the repository root."
             exit 1
           }
-          echo "f7a037ad4957e63ff223c69e334ab77093d2160e83b9f0baf710e2171e9fa443  $source_zip" | sha256sum --check --status || {
+          echo "68aa438e85dfa8d776fc64a99fc9ff15af4a4819ec7c76366686396b18132792  $source_zip" | sha256sum --check --status || {
             echo '::error::Source ZIP checksum differs from the required BankMovie 2.6 edited release.'
             sha256sum "$source_zip"
             exit 1
@@ -114,16 +114,16 @@ jobs:
               'BmLiquidGlass.kt': 'bc3f055c25d6960db2b574813dfc212af34c60aaa94d0a4f48f5b9ec36e919d4',
               'BmClawGlassSwitch.kt': '2a36f1802a2318d09c654321bf4c1622608df3c63674b6a7230f807dfce8b6f0',
               'BmCommentRatingView.kt': 'c22b0e1bda61ed3ea07aefc90ed29f01236568a085caf45a8eaa583bf729ae0c',
-              'OfflineLibraryActivity.kt': 'c961350e566092b561371543b92b951ad8dd3c5ac8d16ae8e233b368e1f95e75',
-              'DownloadsActivity.kt': '2b029544bea7618d7a51cff8db8339881f6bcb5e84a3588e87776de2fb130b4b',
+              'OfflineLibraryActivity.kt': '88374ad448bb851cb5338e906ac03e8d2c5ae0e506ce2dc66faca6d302aa747d',
+              'DownloadsActivity.kt': '2db0450379ee50263ad63221e36e9c17ecae6edf65c804da24821b99ec0e5b4a',
               'ExplorerActivity.kt': '4027b0c1596b64a741b25044cec572bf17b177df84acf57f28ce32e3548cf26f',
               'OnboardingActivity.kt': 'd644b4d678c32fe1d09318b38e4db7ea6d51dcefbf531544724f29439fc7b56b',
               'BmNotice.kt': '63710f7e1db89a305c28f16e0ce2cb739524bb82e0190c1f8f8a0699c44cc7d3',
               'app/src/main/res/drawable/bm_v26_rating_star.xml': 'b7be3ed5659fbb22f6a3ff769c983ff49f719ebd8982fd680c4b1025ffa14606',
               'app/src/main/assets/bm_explorer_v17.css': 'f2d6118b3167a469cededa6559dc4114dd94669ec4c4a23124501e3735de95eb',
-              'MainActivity.kt': '6e29da6a076e3823ff0457571475aa7e4bd64c408b91d984032b0a9706853537',
+              'MainActivity.kt': '50acd7b65327b07a56f7bd2f60520ae7d0527dfdde82cc40cc3bcf9f6195fb68',
               'BankmovieSmoothScrollView.kt': 'dacf42aeb3ece10727a31302131d77a4835debd88e35312b702d69f333af2581',
-              'PlayerActivity.kt': '2de819dedd97a16d6f667a75d66685c3dd1071770ebfe2104166d63787e84c4d',
+              'PlayerActivity.kt': 'b97e4173bdaa2fa76a10fee4389c75960e5e07334f5c081f30b9a808731007cf',
               'Media3PlaybackBridge.kt': '61618dda1d3045f8f2bf1bcc9b732054b7c1b0772628bdbb159815a2e5209dfb',
               'PosterDiskCache.kt': '54f80b558e73f57bd381ebbc816bee2255e8c9de7b9ebb5e38f0231702df817a',
               'BmDeviceStorage.kt': '2947c6f3da30d855d24f03bc2a6e17de46ef0e0b8d58d2e300e37e8d624a22a3',
@@ -134,7 +134,7 @@ jobs:
               'TvAppUpdateActivity.kt': '0f58b2c963202178b97af2ae754cc02cbd673947b1f127b4ab2162c700dda86c',
               'BmV22Client.kt': '82d20e801fc906b5d33849942879f3e82e0d7030f91aad9bcca811ae1b91efd5',
               'WatchlistIdentity.kt': '7a0ab7007ea81572f06c4bf821b66d63324389c3cb69ff4ec7bd928341e0c81f',
-              'AccountApi.kt': 'c5a7a2e8148fa48f86a988b9423d4a28ae8d8d2c2da98f4b84a696c31914cf96',
+              'AccountApi.kt': 'f2f30be495328d7d85df8bbd2295a92f43250293736c8620df56e180c41f5d47',
               'app/src/main/res/xml/network_security_config.xml': 'ffab87f6be99368663e9f614d86b205e8d76096aded4c96350dcd2394a4c49f3',
               'app/src/main/java/ir/bankmoviee/app/MediaOnlyTransportPolicy.kt': '5fd0413842b07c99189b5c90f67597a2ca63c26c82d41fd725be2efb55c899c0',
               'app/src/main/java/ir/bankmoviee/app/InternalDownloadService.kt': 'ac0315206bd73c5170c017b45f215f39c2587ab912e618a1331a12ff226fa8f8',
@@ -363,7 +363,7 @@ jobs:
             echo 'liquid_glass=device_local_toggle_native_surfaces_and_supported_dialog_blur'
             echo 'rating=optional_1_to_5_svg_radio_native_comment_add'
             echo 'actor_cache=scope_bound_5_min_single_flight_separate_portrait_lane'
-            echo 'zip_sha256=f7a037ad4957e63ff223c69e334ab77093d2160e83b9f0baf710e2171e9fa443'
+            echo 'zip_sha256=68aa438e85dfa8d776fc64a99fc9ff15af4a4819ec7c76366686396b18132792'
             echo "build_commit=$GITHUB_SHA"
             echo "build_run=$GITHUB_RUN_ID"
           } > "$project_dir/app/src/main/assets/bankmovie_source_proof.txt"
