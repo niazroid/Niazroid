@@ -42,7 +42,7 @@ jobs:
             echo "::error::Required source ZIP missing: $SOURCE_ZIP. Upload this exact ZIP to the repository root."
             exit 1
           }
-          echo "9bedba57ef745be7cec9412dccee01e3c32acd2558baa3451c61ba2326f6c6f9  $source_zip" | sha256sum --check --status || {
+          echo "c397dbc9e82f045f4bb3b8821020a08e0a673e1963187677a9d21acca7ba48ef  $source_zip" | sha256sum --check --status || {
             echo '::error::Source ZIP checksum differs from the required BankMovie 2.6 edited release.'
             sha256sum "$source_zip"
             exit 1
@@ -114,14 +114,14 @@ jobs:
               'BmLiquidGlass.kt': 'bc3f055c25d6960db2b574813dfc212af34c60aaa94d0a4f48f5b9ec36e919d4',
               'BmClawGlassSwitch.kt': '2a36f1802a2318d09c654321bf4c1622608df3c63674b6a7230f807dfce8b6f0',
               'BmCommentRatingView.kt': 'c22b0e1bda61ed3ea07aefc90ed29f01236568a085caf45a8eaa583bf729ae0c',
-              'OfflineLibraryActivity.kt': '6d1841dbddee50321a2be664f68547a0bd986bcf438aef3dba4c08adda58c035',
-              'DownloadsActivity.kt': 'b388307abc626717bfb50459b4e95211171ea002431e43760076a81f894504c2',
-              'ExplorerActivity.kt': '4027b0c1596b64a741b25044cec572bf17b177df84acf57f28ce32e3548cf26f',
-              'OnboardingActivity.kt': '41bcdad5516dac9d813bb4916b53791a4b3367b094187b607123093532b01568',
+              'OfflineLibraryActivity.kt': '407ad6379d31a1e53d3a733e898d284b8f83411d2e2ab76985caf0bd9a9d8c58',
+              'DownloadsActivity.kt': 'a8838cb3e493f2c0f08b7923ea5880a86af79c46c8fd6d1db76c58857b7b2518',
+              'ExplorerActivity.kt': '7bca991d655671f60e9ca1d22a437468cb3a7c7229a1c2a1c76dfb4a27e3236c',
+              'OnboardingActivity.kt': '01fee8b5024e2b6196121d1348d218089b7dbf7170521234cd75a34ebcba83d1',
               'BmNotice.kt': '63710f7e1db89a305c28f16e0ce2cb739524bb82e0190c1f8f8a0699c44cc7d3',
               'app/src/main/res/drawable/bm_v26_rating_star.xml': 'b7be3ed5659fbb22f6a3ff769c983ff49f719ebd8982fd680c4b1025ffa14606',
               'app/src/main/assets/bm_explorer_v17.css': 'f2d6118b3167a469cededa6559dc4114dd94669ec4c4a23124501e3735de95eb',
-              'MainActivity.kt': 'ea7a173dfa119820329e7410c7b49439dc5b7ba1150a0f8eadbf5f91892dee29',
+              'MainActivity.kt': 'ac91897524aa4f8a5733894319f6a67a03aed85372c64fcf7ca23965863879f3',
               'BankmovieSmoothScrollView.kt': 'dacf42aeb3ece10727a31302131d77a4835debd88e35312b702d69f333af2581',
               'PlayerActivity.kt': '81d72c7246ae8623b0f42cd2f8ff0b83d245545446f592e461fe253c7265d9a0',
               'Media3PlaybackBridge.kt': '61618dda1d3045f8f2bf1bcc9b732054b7c1b0772628bdbb159815a2e5209dfb',
@@ -212,7 +212,7 @@ jobs:
               if hashlib.sha256((real_root/filename).read_bytes()).hexdigest() != expected_digest:
                   raise SystemExit('REAL_USER_POSTER_SOURCE_MISMATCH: '+filename)
           auth_source = src / 'AuthActivity.kt'
-          if hashlib.sha256(auth_source.read_bytes()).hexdigest() != 'e9f5bc0daaaf94ef636618a0295ff1c71fc9bac665313d2ccc11964d7822a474':
+          if hashlib.sha256(auth_source.read_bytes()).hexdigest() != '65ffe82a05105ff1ed38890b32d6de9523862fd7b60cf5c4d6f4fd92bf3e2133':
               raise SystemExit('AUTH_BACKGROUND_SOURCE_HASH_MISMATCH')
           # The two redundant approval PNGs were omitted to keep the source
           # release lean. Runtime 4K/phone WebP images above are SHA-pinned.
@@ -363,7 +363,7 @@ jobs:
             echo 'liquid_glass=device_local_toggle_native_surfaces_and_supported_dialog_blur'
             echo 'rating=optional_1_to_5_svg_radio_native_comment_add'
             echo 'actor_cache=scope_bound_5_min_single_flight_separate_portrait_lane'
-            echo 'zip_sha256=9bedba57ef745be7cec9412dccee01e3c32acd2558baa3451c61ba2326f6c6f9'
+            echo 'zip_sha256=c397dbc9e82f045f4bb3b8821020a08e0a673e1963187677a9d21acca7ba48ef'
             echo "build_commit=$GITHUB_SHA"
             echo "build_run=$GITHUB_RUN_ID"
           } > "$project_dir/app/src/main/assets/bankmovie_source_proof.txt"
