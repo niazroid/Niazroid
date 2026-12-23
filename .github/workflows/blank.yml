@@ -42,7 +42,7 @@ jobs:
             echo "::error::Required source ZIP missing: $SOURCE_ZIP. Upload this exact ZIP to the repository root."
             exit 1
           }
-          echo "c397dbc9e82f045f4bb3b8821020a08e0a673e1963187677a9d21acca7ba48ef  $source_zip" | sha256sum --check --status || {
+          echo "c40a81b2aa99070f07d7a74918f28dcce54e3958d8a45eb3c48da8026508c609  $source_zip" | sha256sum --check --status || {
             echo '::error::Source ZIP checksum differs from the required BankMovie 2.6 edited release.'
             sha256sum "$source_zip"
             exit 1
@@ -121,7 +121,7 @@ jobs:
               'BmNotice.kt': '63710f7e1db89a305c28f16e0ce2cb739524bb82e0190c1f8f8a0699c44cc7d3',
               'app/src/main/res/drawable/bm_v26_rating_star.xml': 'b7be3ed5659fbb22f6a3ff769c983ff49f719ebd8982fd680c4b1025ffa14606',
               'app/src/main/assets/bm_explorer_v17.css': 'f2d6118b3167a469cededa6559dc4114dd94669ec4c4a23124501e3735de95eb',
-              'MainActivity.kt': 'ac91897524aa4f8a5733894319f6a67a03aed85372c64fcf7ca23965863879f3',
+              'MainActivity.kt': 'a9101198dcf20cb6f0c7f127ddbd5eebaa4ed87663b84896385348afef5026a9',
               'BankmovieSmoothScrollView.kt': 'dacf42aeb3ece10727a31302131d77a4835debd88e35312b702d69f333af2581',
               'PlayerActivity.kt': '81d72c7246ae8623b0f42cd2f8ff0b83d245545446f592e461fe253c7265d9a0',
               'Media3PlaybackBridge.kt': '61618dda1d3045f8f2bf1bcc9b732054b7c1b0772628bdbb159815a2e5209dfb',
@@ -129,7 +129,7 @@ jobs:
               'BmDeviceStorage.kt': '2947c6f3da30d855d24f03bc2a6e17de46ef0e0b8d58d2e300e37e8d624a22a3',
               'app/build.gradle': '18666d1f25a1dbbe1d54f952119c48b0bba038e4b34c48e7211df388013c80f1',
               'ThemeWindowLoadingView.kt': '475814340ce5e91c3af1666d4f9a859cd2c4939a648b7901fe0bf078e3dc7336',
-              'BmDiagnostics.kt': '0a2eef43d999bb70c39cc86b1adc3d62229f4226096a39be5fa8ccc571160eea',
+              'BmDiagnostics.kt': '01ff00e1d86e755e5fc49b390f61edc392dae64a53db26dbadded977b1372c77',
               'BankmovieApplication.kt': '35b6396ba1fd7aa06ab50e42cedf7c7e86e1b3d558d5e8844f83ac3fbe99650f',
               'TvAppUpdateActivity.kt': '0f58b2c963202178b97af2ae754cc02cbd673947b1f127b4ab2162c700dda86c',
               'BmV22Client.kt': '82d20e801fc906b5d33849942879f3e82e0d7030f91aad9bcca811ae1b91efd5',
@@ -363,7 +363,7 @@ jobs:
             echo 'liquid_glass=device_local_toggle_native_surfaces_and_supported_dialog_blur'
             echo 'rating=optional_1_to_5_svg_radio_native_comment_add'
             echo 'actor_cache=scope_bound_5_min_single_flight_separate_portrait_lane'
-            echo 'zip_sha256=c397dbc9e82f045f4bb3b8821020a08e0a673e1963187677a9d21acca7ba48ef'
+            echo 'zip_sha256=c40a81b2aa99070f07d7a74918f28dcce54e3958d8a45eb3c48da8026508c609'
             echo "build_commit=$GITHUB_SHA"
             echo "build_run=$GITHUB_RUN_ID"
           } > "$project_dir/app/src/main/assets/bankmovie_source_proof.txt"
