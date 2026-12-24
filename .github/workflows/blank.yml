@@ -42,7 +42,7 @@ jobs:
             echo "::error::Required source ZIP missing: $SOURCE_ZIP. Upload this exact ZIP to the repository root."
             exit 1
           }
-          echo "b4e8de69978cec8ddfbe8bd0c7f7842f23c277b20b4fb459448468dfc5e8518e  $source_zip" | sha256sum --check --status || {
+          echo "a0e31a27e0123e1d71a42f64a3d485fb967db4d5540ef1b19b8b316c6f685128  $source_zip" | sha256sum --check --status || {
             echo '::error::Source ZIP checksum differs from the required BankMovie 2.6 edited release.'
             sha256sum "$source_zip"
             exit 1
@@ -114,14 +114,14 @@ jobs:
               'BmLiquidGlass.kt': 'e25fa247216839e64c661482f96a6d1f079c15fb444176b8d8b732b1c09d75d3',
               'BmClawGlassSwitch.kt': '2a36f1802a2318d09c654321bf4c1622608df3c63674b6a7230f807dfce8b6f0',
               'BmCommentRatingView.kt': 'c22b0e1bda61ed3ea07aefc90ed29f01236568a085caf45a8eaa583bf729ae0c',
-              'OfflineLibraryActivity.kt': 'ca56bd619b11e0a67c096ce445a935831e51b07e3c88f947b0b40d1aeee806c1',
+              'OfflineLibraryActivity.kt': '4569d04455f3815bbefa5243129305635013321040a54901f6451ba30e39c55f',
               'DownloadsActivity.kt': '9c0c347e6c08dc3ef729bdd7a4bbc0ada9a06c7d8fd75f23f65c281a7cdade88',
               'ExplorerActivity.kt': 'efa2bac3915edff559a3f6641097714b6f3525e96b17c83358e201cceb8a1f82',
               'OnboardingActivity.kt': '01fee8b5024e2b6196121d1348d218089b7dbf7170521234cd75a34ebcba83d1',
               'BmNotice.kt': '63710f7e1db89a305c28f16e0ce2cb739524bb82e0190c1f8f8a0699c44cc7d3',
               'app/src/main/res/drawable/bm_v26_rating_star.xml': 'b7be3ed5659fbb22f6a3ff769c983ff49f719ebd8982fd680c4b1025ffa14606',
               'app/src/main/assets/bm_explorer_v17.css': 'f2d6118b3167a469cededa6559dc4114dd94669ec4c4a23124501e3735de95eb',
-              'MainActivity.kt': '4af2e3d502ee56bdce3f23064d11062cb23f5b90a7495324dbca6394f4a6a371',
+              'MainActivity.kt': '0fe96b9ae711e4e4c6273d7fb163fe5cdeaf67c3a1381da20069d3c5b9036968',
               'BankmovieSmoothScrollView.kt': 'dacf42aeb3ece10727a31302131d77a4835debd88e35312b702d69f333af2581',
               'PlayerActivity.kt': '6baed31013d492df78c19c73b2e731558ba07c1ed4450bdf0e1d79285718c049',
               'Media3PlaybackBridge.kt': '61618dda1d3045f8f2bf1bcc9b732054b7c1b0772628bdbb159815a2e5209dfb',
