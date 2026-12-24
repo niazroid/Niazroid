@@ -42,7 +42,7 @@ jobs:
             echo "::error::Required source ZIP missing: $SOURCE_ZIP. Upload this exact ZIP to the repository root."
             exit 1
           }
-          echo "6e2d309e74ab28c52c3f766c0b46b407279dd815082174d0666b2dbcf96c4927  $source_zip" | sha256sum --check --status || {
+          echo "2636b22f86347ebf5d47cafb8a4a9f12aff089ad833c2dec74ec7600d65a4029  $source_zip" | sha256sum --check --status || {
             echo '::error::Source ZIP checksum differs from the required BankMovie 2.6 edited release.'
             sha256sum "$source_zip"
             exit 1
@@ -114,14 +114,14 @@ jobs:
               'BmLiquidGlass.kt': 'e25fa247216839e64c661482f96a6d1f079c15fb444176b8d8b732b1c09d75d3',
               'BmClawGlassSwitch.kt': '2a36f1802a2318d09c654321bf4c1622608df3c63674b6a7230f807dfce8b6f0',
               'BmCommentRatingView.kt': 'c22b0e1bda61ed3ea07aefc90ed29f01236568a085caf45a8eaa583bf729ae0c',
-              'OfflineLibraryActivity.kt': '01ded6fbebf365319608a7dbf73d7e15d413b52658813d2761950c349ff71c44',
+              'OfflineLibraryActivity.kt': '4197ffd61fef31b2a67c68c453c8bc11e3b31b202fba01f58daf55ccd8bd61bd',
               'DownloadsActivity.kt': 'f83dc8b53afadb9ffbed864a7a9ec4d554d3f3376022817cf728686d3b53ffbe',
               'ExplorerActivity.kt': '7bca991d655671f60e9ca1d22a437468cb3a7c7229a1c2a1c76dfb4a27e3236c',
               'OnboardingActivity.kt': '01fee8b5024e2b6196121d1348d218089b7dbf7170521234cd75a34ebcba83d1',
               'BmNotice.kt': '63710f7e1db89a305c28f16e0ce2cb739524bb82e0190c1f8f8a0699c44cc7d3',
               'app/src/main/res/drawable/bm_v26_rating_star.xml': 'b7be3ed5659fbb22f6a3ff769c983ff49f719ebd8982fd680c4b1025ffa14606',
               'app/src/main/assets/bm_explorer_v17.css': 'f2d6118b3167a469cededa6559dc4114dd94669ec4c4a23124501e3735de95eb',
-              'MainActivity.kt': 'c8d1578a8e2681ccd9b6acf0246a0224b729cffd3168d407c37c0390e495b50d',
+              'MainActivity.kt': '79b5cc51f58ce1ccc185f457a0d60e56cfd7f3d3c4808d7ed4453de6e7c8d21a',
               'BankmovieSmoothScrollView.kt': 'dacf42aeb3ece10727a31302131d77a4835debd88e35312b702d69f333af2581',
               'PlayerActivity.kt': '81d72c7246ae8623b0f42cd2f8ff0b83d245545446f592e461fe253c7265d9a0',
               'Media3PlaybackBridge.kt': '61618dda1d3045f8f2bf1bcc9b732054b7c1b0772628bdbb159815a2e5209dfb',
@@ -212,7 +212,7 @@ jobs:
               if hashlib.sha256((real_root/filename).read_bytes()).hexdigest() != expected_digest:
                   raise SystemExit('REAL_USER_POSTER_SOURCE_MISMATCH: '+filename)
           auth_source = src / 'AuthActivity.kt'
-          if hashlib.sha256(auth_source.read_bytes()).hexdigest() != '65ffe82a05105ff1ed38890b32d6de9523862fd7b60cf5c4d6f4fd92bf3e2133':
+          if hashlib.sha256(auth_source.read_bytes()).hexdigest() != '5d5bd6232bc70a2214adbee68f4cd883a3fd86a268cdec59e9cfb115a215f3a9':
               raise SystemExit('AUTH_BACKGROUND_SOURCE_HASH_MISMATCH')
           # The two redundant approval PNGs were omitted to keep the source
           # release lean. Runtime 4K/phone WebP images above are SHA-pinned.
