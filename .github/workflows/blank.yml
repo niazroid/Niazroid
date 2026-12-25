@@ -42,7 +42,7 @@ jobs:
             echo "::error::Required source ZIP missing: $SOURCE_ZIP. Upload this exact ZIP to the repository root."
             exit 1
           }
-          echo "c04602cbd45e73a37b9284c1cf4c0de8ef3d6605aec12c36d3190752a36fded8  $source_zip" | sha256sum --check --status || {
+          echo "70cd6395c01d7d8c365f248da7d21d7bbd4e1305367c971f4f41a43ad207b2c1  $source_zip" | sha256sum --check --status || {
             echo '::error::Source ZIP checksum differs from the required BankMovie 2.6 edited release.'
             sha256sum "$source_zip"
             exit 1
@@ -121,7 +121,7 @@ jobs:
               'BmNotice.kt': '63710f7e1db89a305c28f16e0ce2cb739524bb82e0190c1f8f8a0699c44cc7d3',
               'app/src/main/res/drawable/bm_v26_rating_star.xml': 'b7be3ed5659fbb22f6a3ff769c983ff49f719ebd8982fd680c4b1025ffa14606',
               'app/src/main/assets/bm_explorer_v17.css': 'f2d6118b3167a469cededa6559dc4114dd94669ec4c4a23124501e3735de95eb',
-              'MainActivity.kt': '6f8ea7c6444447ae418ab68df24bdefb412c7e9feab354981b7ee4a7375b6f3a',
+              'MainActivity.kt': '2df7edc5b399ce75a6a58ca2d31d95f4c0768a34e5fed56f4add087159f86af4',
               'BankmovieSmoothScrollView.kt': 'dacf42aeb3ece10727a31302131d77a4835debd88e35312b702d69f333af2581',
               'PlayerActivity.kt': 'c2dca250b05e0837fbbfa76a59c77a306c6ab6b61dd88dc0f428ee0624856d8e',
               'Media3PlaybackBridge.kt': '61618dda1d3045f8f2bf1bcc9b732054b7c1b0772628bdbb159815a2e5209dfb',
