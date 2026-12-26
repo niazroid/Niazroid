@@ -42,7 +42,7 @@ jobs:
             echo "::error::Required source ZIP missing: $SOURCE_ZIP. Upload this exact ZIP to the repository root."
             exit 1
           }
-          echo "70cd6395c01d7d8c365f248da7d21d7bbd4e1305367c971f4f41a43ad207b2c1  $source_zip" | sha256sum --check --status || {
+          echo "83f1ccb6263264978523cff5dd59530d2d4d09dbff44c576a66d177bd5b72119  $source_zip" | sha256sum --check --status || {
             echo '::error::Source ZIP checksum differs from the required BankMovie 2.6 edited release.'
             sha256sum "$source_zip"
             exit 1
@@ -121,7 +121,7 @@ jobs:
               'BmNotice.kt': '63710f7e1db89a305c28f16e0ce2cb739524bb82e0190c1f8f8a0699c44cc7d3',
               'app/src/main/res/drawable/bm_v26_rating_star.xml': 'b7be3ed5659fbb22f6a3ff769c983ff49f719ebd8982fd680c4b1025ffa14606',
               'app/src/main/assets/bm_explorer_v17.css': 'f2d6118b3167a469cededa6559dc4114dd94669ec4c4a23124501e3735de95eb',
-              'MainActivity.kt': '2df7edc5b399ce75a6a58ca2d31d95f4c0768a34e5fed56f4add087159f86af4',
+              'MainActivity.kt': '7877d2fd939c7c9605f2a5eb8990458428d21b6de28fb0a067a8b34d3ea87d13',
               'BankmovieSmoothScrollView.kt': 'dacf42aeb3ece10727a31302131d77a4835debd88e35312b702d69f333af2581',
               'PlayerActivity.kt': 'c2dca250b05e0837fbbfa76a59c77a306c6ab6b61dd88dc0f428ee0624856d8e',
               'Media3PlaybackBridge.kt': '61618dda1d3045f8f2bf1bcc9b732054b7c1b0772628bdbb159815a2e5209dfb',
@@ -132,7 +132,7 @@ jobs:
               'BmDiagnostics.kt': '5e3822db3e77db81aad6829227b734f739d436524488f33bf988a664670eff87',
               'BankmovieApplication.kt': '35b6396ba1fd7aa06ab50e42cedf7c7e86e1b3d558d5e8844f83ac3fbe99650f',
               'TvAppUpdateActivity.kt': '0f58b2c963202178b97af2ae754cc02cbd673947b1f127b4ab2162c700dda86c',
-              'BmV22Client.kt': '407a669f954f7d70b89d8a70ac17e6d6280a85d64c56762a5bf46d02417b0c94',
+              'BmV22Client.kt': '5600ec3e18588cea13a47e8f44abf0e4ab3d8fddc26e10ccecf92ad1be4813b1',
               'WatchlistIdentity.kt': '7a0ab7007ea81572f06c4bf821b66d63324389c3cb69ff4ec7bd928341e0c81f',
               'AccountApi.kt': '2f9020a0639abfb0df1c2adad22e7df35165efa54ec5efa035c602ec8b0758c2',
               'app/src/main/res/xml/network_security_config.xml': 'ffab87f6be99368663e9f614d86b205e8d76096aded4c96350dcd2394a4c49f3',
